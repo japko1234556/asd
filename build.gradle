@@ -1,0 +1,40 @@
+plugins {
+    id 'fabric-loom' version '0.12.3'
+}
+
+group = 'eu.orkai.mccheats'
+version = '1.0.0'
+
+repositories {
+    maven { url "https://maven.fabricmc.net/" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.18.2"
+    mappings "net.fabricmc:yarn:1.18.2+build.5"
+    modImplementation "net.fabricmc:fabric-loader:0.12.12"
+    modImplementation "net.fabricmc:fabric-api:0.44.0+1.18.2"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src/main/java'
+        }
+    }
+}
+
+tasks.register('buildJar', Jar) {
+    archiveBaseName = project.name
+    from sourceSets.main.output
+    into('lib') {
+        from configurations.runtimeClasspath
+    }
+}
+
+tasks.register('buildZip', Zip) {
+    archiveBaseName = project.name
+    archiveExtension = 'zip'
+    from 'src'
+    destinationDirectory.set(file('build/libs'))
+}
